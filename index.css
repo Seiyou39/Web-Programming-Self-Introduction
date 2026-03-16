@@ -1,0 +1,182 @@
+ :root {
+      --bg-color: #f6f7fb;
+      --text-color: #333;
+      --accent-color: #308de4;
+      --card-bg: linear-gradient(135deg, #ffffff, #f3f7fa);
+      --shadow-light: rgba(0,0,0,0.08);
+      --shadow-dark: rgba(0,0,0,0.2);
+    }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', 'Hiragino Sans', Arial, sans-serif;
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+      padding-top: 60px;
+    }
+    .navbar {
+      background-color: var(--accent-color);
+      box-shadow: 0 2px 4px var(--shadow-dark);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 10px 0;
+    }
+    .navbar ul li {
+      margin: 0 20px;
+    }
+    .navbar ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1em;
+    }
+    .navbar ul li a:hover {
+      text-decoration: underline;
+    }
+    .card {
+      background: var(--card-bg);
+      max-width: 720px;
+      margin: 40px auto;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px var(--shadow-light);
+      padding: 48px 40px;
+      position: relative;
+    }
+    .avatar {
+      display: block;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      object-fit: cover;
+      background: #fff;
+	  position:  relative;
+	  z-index: 1;
+	  
+    }
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      font-size: 2em;
+      letter-spacing: 2px;
+    }
+    h2 {
+      font-size: 1.2em;
+      margin-top: 36px;
+      margin-bottom: 8px;
+      color: #4e5661;
+      border-left: 5px solid var(--accent-color);
+      padding-left: 8px;
+      font-weight: bold;
+    }
+    .profile, .future, .sns, .music {
+      font-size: 1.03em;
+      margin-left: 8px;
+    }
+    .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 12px 0 16px 8px;
+      list-style: none;
+      padding: 0;
+    }
+    .hobby-list li {
+      background: #f3f7fa;
+      border-radius: 11px;
+      padding: 7px 16px;
+      box-shadow: 0 2px 8px var(--shadow-light);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 22px;
+      justify-items: center;
+      margin: 18px 8px;
+    }
+    .gallery img {
+      border-radius: 14px;
+      width: 100%;
+      max-width: 200px;
+      height: 240px;
+      object-fit: cover;
+      box-shadow: 0 4px 16px var(--shadow-light);
+      transition: transform 0.3s, filter 0.3s, box-shadow 0.3s;
+      filter: grayscale(20%) brightness(95%) contrast(110%);
+    }
+    .gallery img:hover {
+      transform: scale(1.08) rotate(1.5deg);
+      filter: none;
+      box-shadow: 0 8px 28px var(--shadow-dark);
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent-color);
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #2674c4;
+    }
+    #back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent-color);
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 12px var(--shadow-dark);
+    }
+    .dark-theme {
+      --bg-color: #2b2b2b;
+      --text-color: #e0e0e0;
+      --card-bg: #383838;
+      --shadow-light: rgba(0,0,0,0.4);
+      --shadow-dark: rgba(0,0,0,0.7);
+    }
+	.avatar-wrapper {
+	 position: relative;
+     width: 108px;
+     height: 108px;
+     margin: 0 auto 18px;
+    }
+
+    .avatar-ring {
+	 position: absolute;
+     left: 0;
+     top: 0;
+     width: 108px;
+     height: 108px;
+     pointer-events: none;
+     z-index: 1;
+    }
+
+	.avatar {
+      width: 100px;
+      height: 100px;
+	  border-radius: 50%;
+      object-fit: cover;
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      z-index: 2;
+	}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>張靖陽の自己紹介</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="navbar">
+    <ul>
+      <li><a href="#profile">プロフィール</a></li>
+      <li><a href="#hobby">好きなこと</a></li>
+      <li><a href="#music">お気に入りの音楽</a></li>
+      <li><a href="#future">将来</a></li>
+      <li><a href="#sns">SNS</a></li>
+    </ul>
+  </div>
+  
+  <div class="card">
+   <div class="avatar-wrapper">
+     <canvas class="avatar-ring" width="108" height="108" data-border-color="rgba(120,190,150,1.0)" data-fill-color="rgba(120,190,150,0.2)"></canvas>
+     <img src="name.png" class="avatar" alt="name">
+   </div>
+   
+    <h1>こんにちは。張 靖陽です。</h1>
+    <h2 id="profile">プロフィール</h2>
+    <div class="profile">
+      青山学院大学 情報テクノロジー学科の2年生です。<br>
+      相模原キャンパスのB棟4階のラーコモで学生STAFFとしてアルバイトしています。
+    </div>
+    <h2 id="hobby">好きなこと</h2>
+    <ul class="hobby-list">
+      <li>スキー</li>
+      <li>ゲーム</li>
+      <li>料理</li>
+      <li>ポーカー(GTO勉強中)</li>
+    </ul>
+    <div>最近撮った写真：</div>
+    <div class="gallery">
+      <img id="candle" src="candle.png" alt="趣味1">
+      <img id="travel" src="scen.png" alt="趣味2">
+      <img id="poker" src="poker.png" alt="趣味3">
+    </div>
+    <button id="switch-btn">画像を切り替え</button>
+    <button id="theme-toggle">ダークモード切替</button>
+    <h2 id="music">お気に入りの音楽</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=J_DE2d1F9wU" target="_blank">忘れてください</a></li>
+      <li><a href="https://www.youtube.com/watch?v=OEePhdVLEh8" target="_blank">Running Tn The Dark</a></li>
+	  <li><a href="https://www.bilibili.com/video/BV1n8QzY7ExB" target="_blank">跳楼机</a></li>
+      <li><a href="https://www.bilibili.com/video/BV1S1421d74g" target="_blank">5:20AM</a></li>
+    </ul>
+	<h2 id="susume">おすすめの場所</h2>
+	<div class="map">
+    <button onclick="showRandomCafe()">ランダムにカフェを表示</button>
+    <div id="map" style="height:400px;width:100%;"></div>
+    </div>
+	
+    <h2 id="future">将来やりたいこと</h2>
+    <div class="future">
+      IT系の高年収エンジニア or 起業したいです。<br>
+	  つまらない事たくさんやりたいです。
+    </div>
+    <h2 id="sns">SNS</h2>
+    <div class="sns">
+      Instagram: <a href="https://www.instagram.com/seiyou0139/">こちら</a>
+    </div>
+    <hr>
+    <div class="footer">見てくれてありがとうございます！</div>
+  </div>
+  <button id="back-to-top">↑</button>
+  <script src="switch.js" defer></script>
+  <script>
+    let map;
+    let marker;
+
+    const cafes = [
+      { name: "KOKONA 上野店", lat: 35.70967493536429, lng: 139.7750468671946,  url: "https://maps.app.goo.gl/GytznFjNsVMoeHex6?g_st=ipc" },
+      { name: "Monmouth Tea", lat: 35.67872591594234, lng: 139.70966261349307, url: "https://maps.app.goo.gl/1CkCjVrdYL4eVj2a6?g_st=ipc"},
+      { name: "MAGIC TEA 茶之魔手 渋谷店", lat: 35.66431686561222,  lng: 139.69907841164357, url: "https://maps.app.goo.gl/fSCx9XMMdGwVevs39?g_st=ipc"},
+	  { name: "THE ALLEY Nyumanyokohamaten", lat: 35.466513263221316,  lng: 139.6220052693149, url: "https://maps.app.goo.gl/MiMwSLZccMX684Hn9?g_st=ipc"},
+	  { name: "Kenyan Shibuya", lat: 35.66416376576065, lng: 139.6999153, url: "https://maps.app.goo.gl/Tc2nxEXnxu2kJirW7?g_st=ipc"},
+    ];
+
+    function initMap() {
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 35.6895, lng: 139.6917 },
+        zoom: 13
+      });
+    }
+
+    function showRandomCafe() {
+      const random = cafes[Math.floor(Math.random() * cafes.length)];
+      if (marker) marker.setMap(null);
+      marker = new google.maps.Marker({
+        position: { lat: random.lat, lng: random.lng },
+        map: map,
+        title: random.name
+      });
+
+      const info = new google.maps.InfoWindow({
+        content: `
+       <div style="text-align:center;">
+       <strong>${random.name}</strong><br>
+       <a href="${random.url}" target="_blank">Googleマップで開く</a>
+       </div>
+	  `
+      });
+      info.open(map, marker);
+
+      map.setCenter({ lat: random.lat, lng: random.lng });
+    }
+  </script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDTTzokdy7w_18LTloKSSJWCCPqhFOFDHs&callback=initMap" async defer></script>
+</body>
+</html>
